@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #08080a;
+  --color-charcoal: #111114;
+  --color-charcoal-elevated: #17171c;
+  --color-gold: #c9a45c;
+  --color-gold-light: #e2c587;
+  --color-gold-dark: #9a7834;
+  --color-cream: #f5efe4;
+  --color-cream-soft: #faf7f1;
+  --color-cream-deep: #e8dcc8;
+  --color-background: #08080a;
+  --color-foreground: #f5efe4;
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: var(--font-cormorant-garamond), "Cormorant Garamond", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #08080a;
+  color: #f5efe4;
+}
+
+body {
+  background-color: #08080a;
+  color: #f5efe4;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c9a45c 0%, #8a6b2d 100%);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #e2c587 0%, #c9a45c 100%);
+}
+
+/* Hide scrollbars inside horizontal sliders */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gold Foil Gradient Text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f3deb0 0%, #c9a45c 45%, #a8833c 75%, #e8cb8e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glassmorphism Surfaces */
+.glass-dark {
+  background: rgba(14, 14, 18, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(201, 164, 92, 0.22);
+}
+
+.glass-dark-strong {
+  background: rgba(10, 10, 13, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(201, 164, 92, 0.28);
+}
+
+.glass-cream {
+  background: rgba(255, 252, 245, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(154, 120, 52, 0.18);
+}
+
+/* Subtle architectural grid texture */
+.bg-luxury-grid {
+  background-image:
+    linear-gradient(to right, rgba(201, 164, 92, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(201, 164, 92, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Keyframes */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.2deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kenBurnsZoomIn {
+  0% {
+    transform: scale(1.02) translate3d(-1%, 0, 0);
+  }
+  100% {
+    transform: scale(1.16) translate3d(1.5%, -1.2%, 0);
+  }
+}
+
+@keyframes kenBurnsPanLeft {
+  0% {
+    transform: scale(1.14) translate3d(2%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-2%, -1%, 0);
+  }
+}
+
+@keyframes equalizerBounce {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-ken-burns-a {
+  animation: kenBurnsZoomIn 7.5s ease-out forwards;
+}
+
+.animate-ken-burns-b {
+  animation: kenBurnsPanLeft 7.5s ease-out forwards;
+}
+
+.animate-eq-bar {
+  animation: equalizerBounce 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4.5s ease-in-out infinite;
+}
+
+.animate-marquee-slow {
+  animation: marqueeScroll 42s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #dfc07a 0%, #c9a45c 50%, #a58038 100%);
+  color: #09090b;
+  box-shadow: 0 10px 30px -10px rgba(201, 164, 92, 0.55);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.48),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -8px rgba(201, 164, 92, 0.7);
+}
+
+.btn-gold:hover::after {
+  animation: shimmerSweep 0.85s ease forwards;
+}
+
+/* Reveal helper classes controlled by IntersectionObserver */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .animate-marquee-slow {
+    animation: none !important;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Input styling */
+.ssp-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(201, 164, 92, 0.22);
+  background: rgba(20, 20, 25, 0.78);
+  padding: 0.75rem 1rem;
+  color: #f5efe4;
+  font-size: 0.925rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ssp-input::placeholder {
+  color: rgba(245, 239, 228, 0.42);
+}
+
+.ssp-input:focus {
+  outline: none;
+  border-color: #c9a45c;
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.16);
+  background: rgba(24, 24, 30, 0.92);
+}
+
+.ssp-input-light {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(154, 120, 52, 0.28);
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.75rem 1rem;
+  color: #141418;
+  font-size: 0.925rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ssp-input-light:focus {
+  outline: none;
+  border-color: #9a7834;
+  box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.2);
+}
