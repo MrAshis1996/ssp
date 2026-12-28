@@ -68,7 +68,7 @@ const BLANK_MENU_DRAFT = {
   price: "450",
   isVeg: true,
   prepTime: "20 mins",
-  image: SSP_IMAGES.curryMain,
+  image: SSP_IMAGES.curryMain as string,
   isChefSpecial: false,
   isAvailable: true,
 };
