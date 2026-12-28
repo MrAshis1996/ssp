@@ -11,10 +11,8 @@ interface SmartImageProps {
 }
 
 /**
- * Serves static `/images/<name>` directly first (so Vercel, Netlify, VPS & CDNs
- * serve images reliably without hitting a serverless function). If missing in
- * local dev before copying, falls back once to `/api/media/<name>`, then to
- * an elegant obsidian-gold crest placeholder.
+ * Renders verified external HTTPS images cleanly on every platform (local & Vercel),
+ * showing an obsidian-gold crest only if the remote URL fails to load.
  */
 export function SmartImage({
   src,
@@ -22,21 +20,9 @@ export function SmartImage({
   className = "h-full w-full object-cover",
   loading = "lazy",
 }: SmartImageProps) {
-  const [stage, setStage] = useState<"primary" | "api-fallback" | "broken">("primary");
-  const isLocalImage = src.startsWith("/images/");
-  const apiFallbackSrc = isLocalImage ? `/api/media/${src.slice("/images/".length)}` : src;
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
-  const activeSrc = stage === "api-fallback" ? apiFallbackSrc : src;
-
-  const handleError = () => {
-    if (stage === "primary" && isLocalImage) {
-      setStage("api-fallback");
-    } else {
-      setStage("broken");
-    }
-  };
-
-  if (stage === "broken") {
+  if (failedSrc === src) {
     return (
       <div
         role="img"
@@ -57,10 +43,11 @@ export function SmartImage({
 
   return (
     <img
-      src={activeSrc}
+      src={src}
       alt={alt}
       loading={loading}
-      onError={handleError}
+      referrerPolicy="no-referrer"
+      onError={() => setFailedSrc(src)}
       className={className}
     />
   );

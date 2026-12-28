@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { createService, listServices, updateService } from "@/lib/store";
+import { SSP_IMAGES } from "@/lib/images";
 
 export async function GET() {
   return Response.json({ services: listServices() });
@@ -17,7 +18,7 @@ export async function POST(request: NextRequest) {
       subtitle: String(body.subtitle ?? "Signature Experience"),
       description: String(body.description ?? ""),
       icon: String(body.icon ?? "sparkles"),
-      image: String(body.image ?? "/images/gallery-interior.jpg"),
+      image: String(body.image ?? SSP_IMAGES.lobby),
       highlights: Array.isArray(body.highlights) ? body.highlights : [],
       isActive: body.isActive !== false,
     });

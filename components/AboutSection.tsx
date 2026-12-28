@@ -3,6 +3,7 @@
 import React from "react";
 import { AnimatedCounter, Reveal, Tilt3DCard } from "./Motion";
 import { SmartImage } from "./SmartImage";
+import { SSP_IMAGES } from "@/lib/images";
 import {
   AwardIcon,
   CrownIcon,
@@ -48,7 +49,7 @@ export function AboutSection() {
               <Tilt3DCard maxTilt={6} className="rounded-[2rem]">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-[#9a7834]/30 shadow-[0_30px_70px_-20px_rgba(17,17,20,0.4)]">
                   <SmartImage
-                    src="/images/gallery-interior.jpg"
+                    src={SSP_IMAGES.lobby}
                     alt="SSP Hotel Grand Marble Lobby"
                     className="h-full w-full object-cover"
                   />
@@ -60,7 +61,7 @@ export function AboutSection() {
               <div className="mt-4 overflow-hidden rounded-[1.5rem] border-4 border-[#f5efe4] shadow-2xl sm:absolute sm:-right-6 sm:-bottom-8 sm:mt-0 sm:w-[52%]">
                 <div className="relative aspect-[4/3]">
                   <SmartImage
-                    src="/images/gallery-restaurant.jpg"
+                    src={SSP_IMAGES.restaurant}
                     alt="Candlelit Fine Dining Hall at SSP Hotel"
                     className="h-full w-full object-cover"
                   />

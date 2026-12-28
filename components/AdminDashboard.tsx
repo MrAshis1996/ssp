@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { formatINR, MENU_CATEGORIES } from "@/lib/seed-data";
+import { SSP_IMAGES } from "@/lib/images";
 import type {
   MenuCategory,
   MenuItem,
@@ -67,7 +68,7 @@ const BLANK_MENU_DRAFT = {
   price: "450",
   isVeg: true,
   prepTime: "20 mins",
-  image: "/images/food-main-course.jpg",
+  image: SSP_IMAGES.curryMain,
   isChefSpecial: false,
   isAvailable: true,
 };
@@ -269,7 +270,7 @@ export function AdminDashboard() {
         subtitle: srvSubtitle.trim() || "Signature Concierge Offering",
         description: srvDesc.trim() || "Tailored luxury experience by SSP Hotel.",
         icon: "sparkles",
-        image: "/images/gallery-interior.jpg",
+        image: SSP_IMAGES.lobby,
         highlights: ["Bespoke", "24/7 Desk"],
         isActive: true,
       }),

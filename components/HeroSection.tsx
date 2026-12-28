@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Hero3DCanvas } from "./Hero3DCanvas";
 import { useHotel } from "./HotelContext";
+import { SSP_IMAGES } from "@/lib/images";
 import {
   ArrowRightIcon,
   AwardIcon,
@@ -16,27 +17,7 @@ import {
 
 export function HeroSection() {
   const { scrollToBooking } = useHotel();
-  const [heroImageUrl, setHeroImageUrl] = useState("/images/hero-hotel.jpg");
-  const [fallbackTried, setFallbackTried] = useState(false);
   const [scrollY, setScrollY] = useState(0);
-
-  // Check if user saved a custom image at `public/images/hero-custom.(png|jpg|jpeg|webp)`
-  useEffect(() => {
-    let active = true;
-    fetch("/api/hero-image", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { url?: string; isCustom?: boolean } | null) => {
-        if (active && data?.isCustom && data?.url) {
-          setHeroImageUrl(data.url);
-        }
-      })
-      .catch(() => {
-        // Keep static /images/hero-hotel.jpg
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   // Subtle parallax scroll depth
   useEffect(() => {
@@ -50,7 +31,7 @@ export function HeroSection() {
       id="home"
       className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-[#060608] pt-24 pb-20"
     >
-      {/* Full-Screen Parallax Luxury Hero Image */}
+      {/* Full-Screen Parallax Luxury Hero Image (Direct HTTPS URL) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -62,14 +43,9 @@ export function HeroSection() {
         }}
       >
         <img
-          src={heroImageUrl}
+          src={SSP_IMAGES.heroHotel}
           alt="SSP HOTEL — Experience Luxury"
-          onError={() => {
-            if (!fallbackTried) {
-              setFallbackTried(true);
-              setHeroImageUrl("/api/media/hero-hotel.jpg");
-            }
-          }}
+          referrerPolicy="no-referrer"
           className="h-full w-full object-cover object-center"
         />
       </div>

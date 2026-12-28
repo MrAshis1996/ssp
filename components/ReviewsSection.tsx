@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { INITIAL_REVIEWS } from "@/lib/seed-data";
+import { SSP_IMAGES } from "@/lib/images";
 import { Reveal, Tilt3DCard } from "./Motion";
 import {
   AwardIcon,
@@ -32,10 +33,10 @@ const ACCOLADES = [
 ];
 
 const GUEST_FALLBACK_MEDIA: Record<string, string> = {
-  "1": "gallery-restaurant.jpg",
-  "2": "gallery-family.jpg",
-  "3": "gallery-events.jpg",
-  "4": "gallery-interior.jpg",
+  "1": SSP_IMAGES.restaurant,
+  "2": SSP_IMAGES.familyDining,
+  "3": SSP_IMAGES.fineTable,
+  "4": SSP_IMAGES.lobby,
 };
 
 const SLIDE_DURATION_MS = 4800;
@@ -45,7 +46,6 @@ export function ReviewsSection() {
   const [paused, setPaused] = useState(false);
   const [progress, setProgress] = useState(0);
   const [customPhotos, setCustomPhotos] = useState<Record<string, string>>({});
-  const [imgFallbacks, setImgFallbacks] = useState<Record<string, string>>({});
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const activeUploadIdRef = useRef<string | null>(null);
@@ -203,21 +203,8 @@ export function ReviewsSection() {
               style={{ transform: `translate3d(-${active * 100}%, 0, 0)` }}
             >
               {slides.map((rev) => {
-                const staticFallback = `/images/${GUEST_FALLBACK_MEDIA[rev.slot]}`;
-                const apiFallback = `/api/media/${GUEST_FALLBACK_MEDIA[rev.slot]}`;
                 const photoSrc =
-                  customPhotos[rev.id] ??
-                  imgFallbacks[rev.id] ??
-                  staticFallback;
-                const handleImgErr = () => {
-                  if (customPhotos[rev.id]) return;
-                  if (imgFallbacks[rev.id] !== apiFallback) {
-                    setImgFallbacks((prev) => ({
-                      ...prev,
-                      [rev.id]: apiFallback,
-                    }));
-                  }
-                };
+                  customPhotos[rev.id] ?? GUEST_FALLBACK_MEDIA[rev.slot];
                 return (
                   <div key={rev.id} className="w-full shrink-0 px-0.5">
                     <Tilt3DCard maxTilt={3} className="rounded-[2.25rem]">
@@ -235,7 +222,7 @@ export function ReviewsSection() {
                               <img
                                 src={photoSrc}
                                 alt={`${rev.name} at SSP Hotel`}
-                                onError={handleImgErr}
+                                referrerPolicy="no-referrer"
                                 className="h-full w-full object-cover object-center"
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-[#0d0c0a]/90 via-transparent to-black/25 md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#0d0c0a]/85" />
@@ -292,7 +279,7 @@ export function ReviewsSection() {
                                   <img
                                     src={photoSrc}
                                     alt={rev.name}
-                                    onError={handleImgErr}
+                                    referrerPolicy="no-referrer"
                                     className="h-full w-full object-cover"
                                   />
                                   <span className="sr-only">

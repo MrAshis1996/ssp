@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatINR, MENU_CATEGORIES } from "@/lib/seed-data";
+import { SSP_IMAGES } from "@/lib/images";
 import type { MenuCategory, MenuItem } from "@/lib/types";
 import { useHotel } from "./HotelContext";
 import { Reveal } from "./Motion";
@@ -25,47 +26,47 @@ const DEPARTMENT_META: Record<
 > = {
   Breakfast: {
     subtitle: "Crisp Morning Classics & Brass Filter Coffee",
-    image: "/images/food-breakfast.jpg",
+    image: SSP_IMAGES.breakfastDosa,
     order: 1,
   },
   Starters: {
     subtitle: "Live Clay Tandoor & Charcoal Grills",
-    image: "/images/food-starters.jpg",
+    image: SSP_IMAGES.paneerTikka,
     order: 2,
   },
   Lunch: {
     subtitle: "Royal Silver Thalis & Midday Curries",
-    image: "/images/food-main-course.jpg",
+    image: SSP_IMAGES.curryMain,
     order: 3,
   },
   "Main Course": {
     subtitle: "Hammered Copper Gravies & Slow-Simmered Dals",
-    image: "/images/food-main-course.jpg",
+    image: SSP_IMAGES.tandoori,
     order: 4,
   },
   Biryani: {
     subtitle: "Heirloom Saffron & Sealed Brass Handi Dum",
-    image: "/images/hero-dish.jpg",
+    image: SSP_IMAGES.biryaniRoyal,
     order: 5,
   },
   Chinese: {
     subtitle: "High-Flame Wok Noodles & Crispy Starters",
-    image: "/images/food-chinese.jpg",
+    image: SSP_IMAGES.chineseNoodles,
     order: 6,
   },
   Dinner: {
     subtitle: "Grand Evening Feasts & Private Table Platters",
-    image: "/images/gallery-family.jpg",
+    image: SSP_IMAGES.familyDining,
     order: 7,
   },
   Beverages: {
     subtitle: "Artisanal Saffron Mocktails & Cold Brews",
-    image: "/images/food-beverage.jpg",
+    image: SSP_IMAGES.beverage,
     order: 8,
   },
   Desserts: {
     subtitle: "Gold-Leaf Indian Sweets & Patisserie Finales",
-    image: "/images/food-dessert.jpg",
+    image: SSP_IMAGES.dessert,
     order: 9,
   },
 };
@@ -242,7 +243,7 @@ export function MenuSection() {
             }`}
           >
             <SmartImage
-              src="/images/gallery-family.jpg"
+              src={SSP_IMAGES.fineTable}
               alt="All Kitchen Departments"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
             />

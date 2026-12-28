@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { createMenuItem, listMenu } from "@/lib/store";
+import { SSP_IMAGES } from "@/lib/images";
 import type { MenuCategory } from "@/lib/types";
 
 export async function GET(request: NextRequest) {
@@ -46,7 +47,7 @@ export async function POST(request: NextRequest) {
       category: (body.category as MenuCategory) || "Main Course",
       price,
       isVeg: Boolean(body.isVeg),
-      image: String(body.image ?? "/images/food-main-course.jpg"),
+      image: String(body.image ?? SSP_IMAGES.curryMain),
       prepTime: String(body.prepTime ?? "20 mins"),
       spiceLevel: body.spiceLevel ?? "Medium",
       isChefSpecial: Boolean(body.isChefSpecial),
